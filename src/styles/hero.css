@@ -1,0 +1,114 @@
+.hero {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://images.unsplash.com/photo-1598330106283-74d1264c767e?q=80&w=1920&auto=format&fit=crop'); /* Maharashtra landscape image */
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.7);
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(0deg, rgba(12, 12, 12, 1) 0%, rgba(12, 12, 12, 0.4) 50%, rgba(12, 12, 12, 0) 100%);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: #fff;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  letter-spacing: 6px;
+  font-family: var(--f-sans);
+  font-weight: 300;
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 10vw, 8rem);
+  line-height: 1;
+  font-weight: 900;
+  margin-bottom: 40px;
+  letter-spacing: -2px;
+}
+
+.text-gold {
+  color: var(--accent-color);
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 300;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  z-index: 10;
+}
+
+.indicator-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(180deg, var(--accent-color) 0%, transparent 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.indicator-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background: #fff;
+  animation: scrollAnim 2s infinite ease-in-out;
+}
+
+.scroll-indicator span {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  font-weight: 400;
+  opacity: 0.5;
+}
+
+@keyframes scrollAnim {
+  0% { transform: translateY(-30px); }
+  50% { transform: translateY(60px); }
+  100% { transform: translateY(-30px); }
+}
